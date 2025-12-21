@@ -1,0 +1,7 @@
+package org.zhiger.hw50.repository;
+
+import org.springframework.data.repository.CrudRepository;
+import org.zhiger.hw50.model.Manufacturer;
+
+public interface ManufacturerRepository extends CrudRepository<Manufacturer,String> {
+}

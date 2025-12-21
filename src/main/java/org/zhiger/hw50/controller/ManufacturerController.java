@@ -1,0 +1,21 @@
+package org.zhiger.hw50.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.zhiger.hw50.service.ManufacturerService;
+
+@Controller
+public class ManufacturerController {
+    private ManufacturerService manufacturerService;
+
+    public ManufacturerController(ManufacturerService manufacturerService){
+        this.manufacturerService = manufacturerService;
+    }
+
+    @GetMapping
+    public String getManufacturers(Model model){
+        model.addAttribute("manufacturers",manufacturerService.getAll());
+        return "manufacturers";
+    }
+}
