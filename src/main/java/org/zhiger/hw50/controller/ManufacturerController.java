@@ -13,7 +13,7 @@ public class ManufacturerController {
         this.manufacturerService = manufacturerService;
     }
 
-    @GetMapping
+    @GetMapping("/manufacturers")
     public String getManufacturers(Model model){
         model.addAttribute("manufacturers",manufacturerService.getAll());
         return "manufacturers";
