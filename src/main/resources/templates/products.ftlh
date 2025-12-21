@@ -7,6 +7,8 @@
  <body>
 
  <h1>Products</h1>
-
+    <#list products as p>
+    <p>${p.name}</p>
+    </#list>
  </body>
  </html>

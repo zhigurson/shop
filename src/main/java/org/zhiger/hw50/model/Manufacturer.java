@@ -8,9 +8,13 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Manufacturer {
     @Id
     private String id;
-
     private String name;
     private String description;
+
+    public Manufacturer(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
 
     public String getId() {
         return id;

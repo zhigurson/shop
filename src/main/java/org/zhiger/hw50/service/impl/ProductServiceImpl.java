@@ -1,5 +1,6 @@
-package org.zhiger.hw50.service.ipml;
+package org.zhiger.hw50.service.impl;
 
+import org.springframework.stereotype.Service;
 import org.zhiger.hw50.model.Product;
 import org.zhiger.hw50.repository.ProductRepository;
 import org.zhiger.hw50.service.ProductService;
@@ -8,6 +9,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
+@Service
 public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;

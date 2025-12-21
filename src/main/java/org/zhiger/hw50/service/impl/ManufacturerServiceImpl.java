@@ -1,4 +1,4 @@
-package org.zhiger.hw50.service.ipml;
+package org.zhiger.hw50.service.impl;
 
 import org.zhiger.hw50.model.Manufacturer;
 import org.zhiger.hw50.repository.ManufacturerRepository;

@@ -7,11 +7,17 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Product {
     @Id
     private String id;
-
     private String name;
     private double price;
     private String description;
     private String manufacturerId;
+
+    public Product(String name, double price, String description, String manufacturerId) {
+        this.name = name;
+        this.price = price;
+        this.description = description;
+        this.manufacturerId = manufacturerId;
+    }
 
     public String getId() {
         return id;
