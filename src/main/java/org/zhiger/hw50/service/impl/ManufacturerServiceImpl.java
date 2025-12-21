@@ -24,4 +24,9 @@ public class ManufacturerServiceImpl implements ManufacturerService {
                 .stream(repository.findAll().spliterator(), false)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public void save(Manufacturer manufacturer) {
+        repository.save(manufacturer);
+    }
 }

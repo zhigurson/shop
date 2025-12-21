@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface ManufacturerService {
     List<Manufacturer> getAll();
+    void save(Manufacturer manufacturer);
 }
