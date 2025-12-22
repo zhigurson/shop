@@ -29,25 +29,25 @@ public class ManufacturerController {
 
     @GetMapping("/manufacturers/delete")
     public String showDeleteForm(Model model, @RequestParam String id) {
-        model.addAttribute("manufacturer",manufacturerService.findById(id));
+        model.addAttribute("manufacturer", manufacturerService.findById(id));
         return "manufacturer-delete";
     }
 
     @PostMapping("/manufacturers/create")
     public String createManufacturer(@RequestParam String name, @RequestParam String description) {
-        manufacturerService.save(new Manufacturer(name,description));
+        manufacturerService.save(new Manufacturer(name, description));
         return "redirect:/manufacturers";
     }
 
     @PostMapping("/manufacturers/delete")
-    public String deleteManufacturer(@RequestParam String id){
+    public String deleteManufacturer(@RequestParam String id) {
         manufacturerService.deleteById(id);
         return "redirect:/manufacturers";
 
     }
 
     @GetMapping("/manufacturers/edit")
-    public String showEditManufacturer(Model model, @RequestParam String id){
+    public String showEditManufacturer(Model model, @RequestParam String id) {
         model.addAttribute("manufacturer", manufacturerService.findById(id));
         return "manufacturer-edit";
     }
@@ -57,7 +57,7 @@ public class ManufacturerController {
             @RequestParam String id,
             @RequestParam String name,
             @RequestParam String description
-    ){
+    ) {
         Manufacturer manufacturer = manufacturerService.findById(id);
         manufacturer.setName(name);
         manufacturer.setDescription(description);
@@ -68,8 +68,8 @@ public class ManufacturerController {
     }
 
     @GetMapping("manufacturers/view")
-    public String viewManufacturer(Model model, @RequestParam String id){
-        model.addAttribute("manufacturer",manufacturerService.findById(id));
+    public String viewManufacturer(Model model, @RequestParam String id) {
+        model.addAttribute("manufacturer", manufacturerService.findById(id));
         return "manufacturers-view";
     }
 }

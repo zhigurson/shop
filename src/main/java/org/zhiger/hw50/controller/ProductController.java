@@ -63,7 +63,7 @@ public class ProductController {
     @GetMapping("products/edit")
     public String showEditProduct(@RequestParam String id, Model model) {
         model.addAttribute("product", productService.findById(id));
-        model.addAttribute("manufacturers",manufacturerService.getAll());
+        model.addAttribute("manufacturers", manufacturerService.getAll());
         return "products-edit";
     }
 
@@ -73,7 +73,7 @@ public class ProductController {
             @RequestParam String name,
             @RequestParam String description,
             @RequestParam double price
-    ){
+    ) {
         Product product = productService.findById(id);
         product.setName(name);
         product.setDescription(description);
@@ -85,11 +85,11 @@ public class ProductController {
     }
 
     @GetMapping("/products/view")
-    public String viewProduct(Model model, @RequestParam String id){
+    public String viewProduct(Model model, @RequestParam String id) {
         Product product = productService.findById(id);
         Manufacturer manufacturer = manufacturerService.findById(product.getManufacturerId());
         model.addAttribute("product", product);
-        model.addAttribute("manufacturer",manufacturer);
+        model.addAttribute("manufacturer", manufacturer);
 
         return "products-view";
     }
