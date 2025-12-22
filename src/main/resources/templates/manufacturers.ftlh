@@ -11,7 +11,7 @@
        <div>
            <b>${m.name}</b> — ${m.description}
 
-           <form action="/manufacturers/delete" method="post" style="display:inline;">
+           <form action="/manufacturers/delete" method="get" style="display:inline;">
                <input type="hidden" name="id" value="${m.id}">
                <button type="submit">Delete</button>
            </form>

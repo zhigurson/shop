@@ -8,4 +8,5 @@ public interface ProductService {
      List<Product> getAll();
      void save(Product product);
      void deleteById(String id);
+     Product  findById(String id);
 }

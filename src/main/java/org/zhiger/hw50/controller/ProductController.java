@@ -35,6 +35,12 @@ public class ProductController {
         return "products-create";
     }
 
+    @GetMapping("/products/delete")
+    public String showDeleteProducts(Model model,@RequestParam String id){
+        model.addAttribute("product", productService.findById(id));
+        return "products-delete";
+    }
+
     @PostMapping("/products/create")
     public String createProduct(
             @RequestParam String name,

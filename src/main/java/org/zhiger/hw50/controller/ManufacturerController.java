@@ -27,6 +27,12 @@ public class ManufacturerController {
         return "manufacturer-create";
     }
 
+    @GetMapping("/manufacturers/delete")
+    public String showDeleteForm(Model model, @RequestParam String id) {
+        model.addAttribute(manufacturerService.findById(id));
+        return "manufacturer-delete";
+    }
+
     @PostMapping("/manufacturers/create")
     public String createManufacturer(@RequestParam String name, @RequestParam String description) {
         manufacturerService.save(new Manufacturer(name,description));

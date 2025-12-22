@@ -34,4 +34,9 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     public void deleteById(String id) {
         repository.deleteById(id);
     }
+
+    @Override
+    public Manufacturer findById(String id) {
+        return repository.findById(id).orElse(null);
+    }
 }

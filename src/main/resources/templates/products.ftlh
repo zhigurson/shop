@@ -11,7 +11,7 @@
     <#list products as p>
             <div><b>${p.name}</b> - ${p.description}
 
-            <form action="/products/delete" method="post" style="display:inline">
+            <form action="/products/delete" method="get" style="display:inline">
 
             <input type="hidden" name="id" value="${p.id}">
 

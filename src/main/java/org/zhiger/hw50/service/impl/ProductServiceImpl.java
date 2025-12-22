@@ -34,4 +34,9 @@ public class ProductServiceImpl implements ProductService {
     public void deleteById(String id) {
         productRepository.deleteById(id);
     }
+
+    @Override
+    public Product  findById(String id) {
+        return productRepository.findById(id).orElse(null);
+    }
 }
