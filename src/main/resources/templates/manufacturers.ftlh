@@ -15,6 +15,10 @@
                <input type="hidden" name="id" value="${m.id}">
                <button type="submit">Delete</button>
            </form>
+             <form action="/manufacturers/edit" method="get" style="display:inline">
+                       <input type="hidden" name="id" value="${m.id}">
+                       <button type="submit">Edit</button>
+                   </form>
        </div>
    </#list>
 

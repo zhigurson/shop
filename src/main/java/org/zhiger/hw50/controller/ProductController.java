@@ -24,19 +24,19 @@ public class ProductController {
     }
 
     @GetMapping("/products")
-    public String getProducts(Model model){
+    public String getProducts(Model model) {
         model.addAttribute("products", productService.getAll());
         return "products";
     }
 
     @GetMapping("/products/create")
-    public String showProducts(Model model){
+    public String showProducts(Model model) {
         model.addAttribute("manufacturers", manufacturerService.getAll());
         return "products-create";
     }
 
     @GetMapping("/products/delete")
-    public String showDeleteProducts(Model model,@RequestParam String id){
+    public String showDeleteProducts(Model model, @RequestParam String id) {
         model.addAttribute("product", productService.findById(id));
         return "products-delete";
     }
@@ -47,16 +47,39 @@ public class ProductController {
             @RequestParam String description,
             @RequestParam double price,
             @RequestParam String manufacturerId
-            ) {
+    ) {
         productService.save(new Product(name, price, description, manufacturerId));
-        return "products-create";
+        return "redirect:/products";
     }
 
     @PostMapping("/products/delete")
-        public String deleteProduct(@RequestParam String id){
+    public String deleteProduct(@RequestParam String id) {
         productService.deleteById(id);
 
         return "redirect:/products";
-        }
+    }
 
+    @GetMapping("products/edit")
+    public String showEditProduct(@RequestParam String id, Model model) {
+        model.addAttribute("product", productService.findById(id));
+        model.addAttribute("manufacturers",manufacturerService.getAll());
+        return "products-edit";
+    }
+
+    @PostMapping("products/edit")
+    public String editProduct(
+            @RequestParam String id,
+            @RequestParam String name,
+            @RequestParam String description,
+            @RequestParam double price
+    ){
+        Product product = productService.findById(id);
+        product.setName(name);
+        product.setDescription(description);
+        product.setPrice(price);
+
+        productService.save(product);
+
+        return "redirect:/products";
+    }
 }

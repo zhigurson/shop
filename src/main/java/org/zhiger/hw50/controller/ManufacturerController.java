@@ -29,7 +29,7 @@ public class ManufacturerController {
 
     @GetMapping("/manufacturers/delete")
     public String showDeleteForm(Model model, @RequestParam String id) {
-        model.addAttribute(manufacturerService.findById(id));
+        model.addAttribute("manufacturer",manufacturerService.findById(id));
         return "manufacturer-delete";
     }
 
@@ -42,6 +42,27 @@ public class ManufacturerController {
     @PostMapping("/manufacturers/delete")
     public String deleteManufacturer(@RequestParam String id){
         manufacturerService.deleteById(id);
+        return "redirect:/manufacturers";
+
+    }
+
+    @GetMapping("/manufacturers/edit")
+    public String showEditManufacturer(Model model, @RequestParam String id){
+        model.addAttribute("manufacturer", manufacturerService.findById(id));
+        return "manufacturer-edit";
+    }
+
+    @PostMapping("/manufacturers/edit")
+    public String editManufacturer(
+            @RequestParam String id,
+            @RequestParam String name,
+            @RequestParam String description
+    ){
+        Manufacturer manufacturer = manufacturerService.findById(id);
+        manufacturer.setName(name);
+        manufacturer.setDescription(description);
+        manufacturerService.save(manufacturer);
+
         return "redirect:/manufacturers";
 
     }

@@ -17,6 +17,10 @@
 
             <button type="submit">Delete</button>
         </form>
+        <form action="/products/edit" method="get" style="display:inline">
+            <input type="hidden" name="id" value="${p.id}">
+            <button type="submit">Edit</button>
+        </form>
         </div>
     </#list>
 
