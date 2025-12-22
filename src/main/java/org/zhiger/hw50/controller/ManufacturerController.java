@@ -32,4 +32,12 @@ public class ManufacturerController {
         manufacturerService.save(new Manufacturer(name,description));
         return "redirect:/manufacturers";
     }
+
+    @PostMapping("/manufacturers/delete")
+    public String deleteManufacturer(@RequestParam String id){
+        manufacturerService.deleteById(id);
+        return "redirect:/manufacturers";
+
+    }
+
 }

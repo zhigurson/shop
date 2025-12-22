@@ -16,8 +16,8 @@ public class PreloadDatabaseWithData {
             ManufacturerRepository manufacturerRepository,
             ProductRepository productRepository
     ){
-//        manufacturerRepository.deleteAll();
-        productRepository.deleteAll();
+        manufacturerRepository.deleteAll();
+//        productRepository.deleteAll();
         return args -> {
             Manufacturer apple = new Manufacturer(
                     "Apple",

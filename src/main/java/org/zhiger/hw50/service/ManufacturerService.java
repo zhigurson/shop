@@ -7,4 +7,5 @@ import java.util.List;
 public interface ManufacturerService {
     List<Manufacturer> getAll();
     void save(Manufacturer manufacturer);
+    void deleteById(String id);
 }

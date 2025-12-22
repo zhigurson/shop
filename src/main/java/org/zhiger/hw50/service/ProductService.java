@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface ProductService {
      List<Product> getAll();
+     void save(Product product);
+     void deleteById(String id);
 }

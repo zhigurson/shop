@@ -24,4 +24,14 @@ public class ProductServiceImpl implements ProductService {
         return StreamSupport.stream(productRepository.findAll().spliterator(),false)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public void save(Product product) {
+        productRepository.save(product);
+    }
+
+    @Override
+    public void deleteById(String id) {
+        productRepository.deleteById(id);
+    }
 }

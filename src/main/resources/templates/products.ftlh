@@ -7,8 +7,18 @@
  <body>
 
  <h1>Products</h1>
+
     <#list products as p>
-    <p>${p.name}</p>
+            <div><b>${p.name}</b> - ${p.description}
+
+            <form action="/products/delete" method="post" style="display:inline">
+
+            <input type="hidden" name="id" value="${p.id}">
+
+            <button type="submit">Delete</button>
+        </form>
+        </div>
     </#list>
+
  </body>
  </html>

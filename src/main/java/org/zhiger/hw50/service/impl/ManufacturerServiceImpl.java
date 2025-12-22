@@ -29,4 +29,9 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     public void save(Manufacturer manufacturer) {
         repository.save(manufacturer);
     }
+
+    @Override
+    public void deleteById(String id) {
+        repository.deleteById(id);
+    }
 }

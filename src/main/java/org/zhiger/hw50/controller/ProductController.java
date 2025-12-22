@@ -3,6 +3,9 @@ package org.zhiger.hw50.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.zhiger.hw50.model.Product;
 import org.zhiger.hw50.service.ManufacturerService;
 import org.zhiger.hw50.service.ProductService;
 
@@ -28,7 +31,26 @@ public class ProductController {
 
     @GetMapping("/products/create")
     public String showProducts(Model model){
-        model.addAttribute("manufaturers", manufacturerService.getAll());
+        model.addAttribute("manufacturers", manufacturerService.getAll());
         return "products-create";
     }
+
+    @PostMapping("/products/create")
+    public String createProduct(
+            @RequestParam String name,
+            @RequestParam String description,
+            @RequestParam double price,
+            @RequestParam String manufacturerId
+            ) {
+        productService.save(new Product(name, price, description, manufacturerId));
+        return "products-create";
+    }
+
+    @PostMapping("/products/delete")
+        public String deleteProduct(@RequestParam String id){
+        productService.deleteById(id);
+
+        return "redirect:/products";
+        }
+
 }
