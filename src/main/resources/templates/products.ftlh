@@ -5,11 +5,18 @@
      <title>Products</title>
  </head>
  <body>
-
+<header>
+    <nav>
+        <a href="/"> Главная</a> |
+        <a href="/products"> Товары</a> |
+        <a href="/manufacturers"> Производители</a>
+    </nav>
+    <hr>
+</header>
  <h1>Products</h1>
 
     <#list products as p>
-            <div><b>${p.name}</b> - ${p.description}
+            <div><a href="/products/view?id=${p.id}"><b>${p.name}</b> </a>- ${p.description}
 
             <form action="/products/delete" method="get" style="display:inline">
 

@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.zhiger.hw50.model.Manufacturer;
 import org.zhiger.hw50.model.Product;
 import org.zhiger.hw50.service.ManufacturerService;
 import org.zhiger.hw50.service.ProductService;
@@ -81,5 +82,15 @@ public class ProductController {
         productService.save(product);
 
         return "redirect:/products";
+    }
+
+    @GetMapping("/products/view")
+    public String viewProduct(Model model, @RequestParam String id){
+        Product product = productService.findById(id);
+        Manufacturer manufacturer = manufacturerService.findById(product.getManufacturerId());
+        model.addAttribute("product", product);
+        model.addAttribute("manufacturer",manufacturer);
+
+        return "products-view";
     }
 }

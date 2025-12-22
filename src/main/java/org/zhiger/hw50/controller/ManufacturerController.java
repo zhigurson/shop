@@ -67,4 +67,9 @@ public class ManufacturerController {
 
     }
 
+    @GetMapping("manufacturers/view")
+    public String viewManufacturer(Model model, @RequestParam String id){
+        model.addAttribute("manufacturer",manufacturerService.findById(id));
+        return "manufacturers-view";
+    }
 }

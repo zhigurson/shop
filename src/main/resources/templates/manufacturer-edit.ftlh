@@ -5,6 +5,14 @@
     <title>Edit manufacturer</title>
 </head>
 <body>
+<header>
+    <nav>
+        <a href="/"> Главная</a> |
+        <a href="/products"> Товары</a> |
+        <a href="/manufacturers"> Производители</a>
+    </nav>
+    <hr>
+</header>
 <h1>Edit manufacturer</h1>
 <form action="/manufacturers/edit" method="post">
     <input type="hidden" name="id" value="${manufacturer.id}">

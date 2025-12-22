@@ -5,6 +5,14 @@
      <title>Delete product</title>
  </head>
  <body>
+ <header>
+     <nav>
+         <a href="/"> Главная</a> |
+         <a href="/products"> Товары</a> |
+         <a href="/manufacturers"> Производители</a>
+     </nav>
+     <hr>
+ </header>
 <h1> Are you sure to delete ${manufacturer.name} ? </h1>
         <form action="/manufacturers/delete" method="post" >
 
