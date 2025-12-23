@@ -49,7 +49,7 @@ public class ProductController {
             @RequestParam double price,
             @RequestParam String manufacturerId
     ) {
-        productService.save(new Product(name, price, description, manufacturerId));
+        productService.save(new Product(name, price, description, manufacturerService.findById(manufacturerId)));
         return "redirect:/products";
     }
 
@@ -87,7 +87,7 @@ public class ProductController {
     @GetMapping("/products/view")
     public String viewProduct(Model model, @RequestParam String id) {
         Product product = productService.findById(id);
-        Manufacturer manufacturer = manufacturerService.findById(product.getManufacturerId());
+        Manufacturer manufacturer = manufacturerService.findById(product.getManufacturer().getId());
         model.addAttribute("product", product);
         model.addAttribute("manufacturer", manufacturer);
 

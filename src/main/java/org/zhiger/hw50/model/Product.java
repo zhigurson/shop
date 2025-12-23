@@ -1,6 +1,7 @@
 package org.zhiger.hw50.model;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document("products")
@@ -10,13 +11,14 @@ public class Product {
     private String name;
     private double price;
     private String description;
-    private String manufacturerId;
+    @DBRef
+    Manufacturer manufacturer;
 
-    public Product(String name, double price, String description, String manufacturerId) {
+    public Product(String name, double price, String description, Manufacturer manufacturer) {
         this.name = name;
         this.price = price;
         this.description = description;
-        this.manufacturerId = manufacturerId;
+        this.manufacturer = manufacturer;
     }
 
     public String getId() {
@@ -51,11 +53,11 @@ public class Product {
         this.description = description;
     }
 
-    public String getManufacturerId() {
-        return manufacturerId;
+    public Manufacturer getManufacturer() {
+        return manufacturer;
     }
 
-    public void setManufacturerId(String manufacturerId) {
-        this.manufacturerId = manufacturerId;
+    public void setManufacturer(Manufacturer manufacturer) {
+        this.manufacturer = manufacturer;
     }
 }

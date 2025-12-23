@@ -29,7 +29,7 @@ public class PreloadDatabaseWithData {
                     "iphone 17",
                     1800,
                     "iphone",
-                    apple.getId()
+                    manufacturerRepository.find
             );
             productRepository.save(iphone17);
         };
