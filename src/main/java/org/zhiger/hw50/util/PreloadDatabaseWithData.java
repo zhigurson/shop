@@ -15,7 +15,7 @@ public class PreloadDatabaseWithData {
     CommandLineRunner initDatabase(
             ManufacturerRepository manufacturerRepository,
             ProductRepository productRepository
-    ){
+    ) {
         manufacturerRepository.deleteAll();
         productRepository.deleteAll();
         return args -> {
@@ -29,8 +29,7 @@ public class PreloadDatabaseWithData {
                     "iphone 17",
                     1800,
                     "iphone",
-                    manufacturerRepository.find
-            );
+                    apple);
             productRepository.save(iphone17);
         };
     }

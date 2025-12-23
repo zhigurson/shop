@@ -15,6 +15,8 @@
     <li><a href="/products/create"> Создать товар</a></li>
     <li><a href="/manufacturers"> Просмотреть производителей</a></li>
     <li><a href="/manufacturers/create"> Создать производителя</a></li>
+    <li><a href="/categories/create"> Создать категорию</a></li>
+    <li><a href="/categories"> Просмотреть категорию</a></li>
 </ul>
 
 </body>
