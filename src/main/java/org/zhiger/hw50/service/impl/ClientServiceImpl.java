@@ -22,4 +22,14 @@ public class ClientServiceImpl implements ClientService {
         return StreamSupport.stream(clientRepository.findAll().spliterator(),false)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public Client findByEmail(String email) {
+        return clientRepository.findByEmail(email);
+    }
+
+    @Override
+    public Client findById(String id) {
+        return clientRepository.findById(id).orElse(null);
+    }
 }

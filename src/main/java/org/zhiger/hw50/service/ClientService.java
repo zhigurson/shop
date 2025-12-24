@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface ClientService {
     List<Client> getAll();
+    Client findByEmail(String email);
+    Client findById(String id);
 }

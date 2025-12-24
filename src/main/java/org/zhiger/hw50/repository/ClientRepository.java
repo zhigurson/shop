@@ -6,4 +6,5 @@ import org.zhiger.hw50.model.Client;
 
 @Repository
 public interface ClientRepository extends CrudRepository<Client,String> {
+    Client findByEmail(String email);
 }

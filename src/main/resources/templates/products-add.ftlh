@@ -2,7 +2,7 @@
  <html lang="en">
  <head>
      <meta charset="UTF-8">
-     <title>Delete category</title>
+     <title>Add product</title>
  </head>
  <body>
  <header>
@@ -14,16 +14,18 @@
      <hr>
  </header>
 <h1> Вы хотите добавить товар ${product.name} ? </h1>
-
+<#if error??>
+    <p style="color:red;">${error}</p>
+</#if>
         <form action="/products/add" method="post" >
-
         <input type="hidden" name="id" value="${product.id}">
-        <input type="text" placeholer="email" value=${user.email}>
+        <input type="email" name="email" placeholder="email" required >
+        <input type="number" name="quantity" placeholder="quantity" required >
 
         <button type="submit" >Yes</button>
          </form>
 
-         <form action="/categories" method="get" >
+         <form action="/products" method="get" >
 
                  <button type="submit" >No</button>
                   </form>

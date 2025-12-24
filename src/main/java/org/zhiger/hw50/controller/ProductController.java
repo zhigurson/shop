@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.zhiger.hw50.model.Manufacturer;
 import org.zhiger.hw50.model.Product;
+import org.zhiger.hw50.service.ClientService;
 import org.zhiger.hw50.service.ManufacturerService;
 import org.zhiger.hw50.service.ProductService;
 
@@ -14,11 +15,13 @@ import org.zhiger.hw50.service.ProductService;
 public class ProductController {
     private ProductService productService;
     private ManufacturerService manufacturerService;
+    private ClientService clientService;
 
 
     public ProductController(
             ProductService productService,
-            ManufacturerService manufacturerService
+            ManufacturerService manufacturerService,
+            ClientService clientService
     ) {
         this.productService = productService;
         this.manufacturerService = manufacturerService;
@@ -92,5 +95,13 @@ public class ProductController {
         model.addAttribute("manufacturer", manufacturer);
 
         return "products-view";
+    }
+
+    @GetMapping("/products/add")
+    public String showAddProduct(Model model, @RequestParam String id){
+        model.addAttribute("product",productService.findById(id));
+
+        return "products-add";
+
     }
 }
