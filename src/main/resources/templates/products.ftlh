@@ -18,15 +18,17 @@
     <#list products as p>
             <div><a href="/products/view?id=${p.id}"><b>${p.name}</b> </a>- ${p.description}
 
-            <form action="/products/delete" method="get" style="display:inline">
-
-            <input type="hidden" name="id" value="${p.id}">
-
-            <button type="submit">Delete</button>
+         <form action="/products/delete" method="get" style="display:inline">
+         <input type="hidden" name="id" value="${p.id}">
+         <button type="submit">удалить</button>
         </form>
         <form action="/products/edit" method="get" style="display:inline">
             <input type="hidden" name="id" value="${p.id}">
-            <button type="submit">Edit</button>
+            <button type="submit">изменить</button>
+        </form>
+        <form action="/products/add" method="get" style="display:inline">
+            <input type="hidden" name="id" value="${p.id}">
+            <button type="submit">добавить в корзину</button>
         </form>
         </div>
     </#list>

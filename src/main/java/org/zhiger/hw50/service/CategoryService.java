@@ -7,10 +7,7 @@ import java.util.List;
 public interface CategoryService {
 
     List<Category> getAll();
-
     Category findById(String id);
-
     void save(Category category);
-
     void deleteById(String id);
 }
