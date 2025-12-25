@@ -74,7 +74,7 @@ public class CartController {
             cart = new Cart(client,new ArrayList<>());
         }
         model.addAttribute("items", cart.getItems());
-
+        model.addAttribute("cart",cart);
         return "cart";
     }
     @PostMapping("/cart/edit")
@@ -91,5 +91,39 @@ public class CartController {
         return "redirect:/cart?id=" + id;
 
 
+    }
+    @PostMapping("/cart/delete")
+    public String deleteProduct(@RequestParam String id,@RequestParam String productId){
+        Client client = clientService.findById(id);
+        Cart cart = cartService.findByEmail(client.getEmail());
+        cart.getItems().removeIf(i-> i.getProduct().getId().equals(productId));
+
+        cartService.save(cart);
+        return "redirect:/cart?id=" + id;
+
+
+    }
+
+    @GetMapping("/cart/clean")
+    public String showCleanCart(@RequestParam String id, Model model){
+        model.addAttribute("cart",cartService.findById(id));
+        return "cart-clean";
+    }
+
+    @PostMapping("/cart/clean")
+    public String cleanCart(@RequestParam String id,Model model){
+        Cart cart = cartService.findById(id);
+        cart.getItems().clear();
+        cartService.save(cart);
+        Client client = cart.getClient();
+
+
+        if (cart == null) {
+            model.addAttribute("error", "Корзина с таким ID не найдена");
+            return "cart-clean";
+        }
+
+
+        return "redirect:/";
     }
 }

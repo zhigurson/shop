@@ -1,29 +1,23 @@
 <!DOCTYPE html>
- <html lang="en">
- <head>
-     <meta charset="UTF-8">
-     <title>Delete product</title>
- </head>
- <body>
- <header>
-     <nav>
-         <a href="/"> Главная</a> |
-         <a href="/products"> Товары</a> |
-         <a href="/manufacturers"> Производители</a>
-     </nav>
-     <hr>
- </header>
-<h1> Are you sure to delete ${manufacturer.name} ? </h1>
-        <form action="/manufacturers/delete" method="post" >
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление производителя</title>
+</head>
+<body>
 
-        <input type="hidden" name="id" value="${manufacturer.id}">
+<#include "header.ftlh">
 
-        <button type="submit" >Yes</button>
-         </form>
+<h1>Вы уверены, что хотите удалить производителя «${manufacturer.name}»?</h1>
 
-         <form action="/manufacturers" method="get" >
+<form action="/manufacturers/delete" method="post">
+    <input type="hidden" name="id" value="${manufacturer.id}">
+    <button type="submit">Да, удалить</button>
+</form>
 
-                 <button type="submit" >No</button>
-                  </form>
- </body>
- </html>
+<form action="/manufacturers" method="get">
+    <button type="submit">Отмена</button>
+</form>
+
+</body>
+</html>

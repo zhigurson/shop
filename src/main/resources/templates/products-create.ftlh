@@ -1,35 +1,58 @@
 <!DOCTYPE html>
- <html lang="en">
- <head>
-     <meta charset="UTF-8">
-     <title>Create product</title>
- </head>
- <body>
-<header>
-    <nav>
-        <a href="/"> Главная</a> |
-        <a href="/products"> Товары</a> |
-        <a href="/manufacturers"> Производители</a>
-    </nav>
-    <hr>
-</header>
- <h1>Create product</h1>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание товара</title>
+</head>
+<body>
+
+<#include "header.ftlh">
+
+<h1>Создать товар</h1>
+
 <form action="/products/create" method="post">
-    <p><input type="text" name="name" placeholder="name"></p>
-    <p><input type="text" name="description" placeholder="description"></p>
-    <p><input type="number" name="price" placeholder="price"></p>
 
-    <label>Choose a manufacturer</label>
-    <select name="manufacturerId" id="manufacturerId">
-        <#list manufacturers as m>
-            <option value="${m.id}">${m.name}</option>
-        </#list>
-    </select>
-    <br>
-    <button type="submit">Create</button>
+    <p>
+        <input type="text"
+               name="name"
+               placeholder="Название товара"
+               required>
+    </p>
 
-    <h2>Если не нашли производителя предлагаем <a href="/manufacturers/create">создать</a></2>
+    <p>
+        <input type="text"
+               name="description"
+               placeholder="Описание товара"
+               required>
+    </p>
+
+    <p>
+        <input type="number"
+               name="price"
+               placeholder="Цена"
+               min="0"
+               step="0.01"
+               required>
+    </p>
+
+    <p>
+        <label for="manufacturerId">Производитель:</label><br>
+        <select name="manufacturerId" id="manufacturerId" required>
+            <#list manufacturers as m>
+                <option value="${m.id}">${m.name}</option>
+            </#list>
+        </select>
+    </p>
+
+    <button type="submit">Создать товар</button>
 </form>
 
- </body>
- </html>
+<hr>
+
+<p>
+    Не нашли нужного производителя?
+    <a href="/manufacturers/create">Создать нового</a>
+</p>
+
+</body>
+</html>

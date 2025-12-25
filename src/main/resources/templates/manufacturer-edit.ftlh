@@ -1,35 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Edit manufacturer</title>
+    <title>Редактирование производителя</title>
 </head>
 <body>
-<header>
-    <nav>
-        <a href="/"> Главная</a> |
-        <a href="/products"> Товары</a> |
-        <a href="/manufacturers"> Производители</a>
-    </nav>
-    <hr>
-</header>
-<h1>Edit manufacturer</h1>
+
+<#include "header.ftlh">
+
+<h1>Редактирование производителя</h1>
+
 <form action="/manufacturers/edit" method="post">
     <input type="hidden" name="id" value="${manufacturer.id}">
+
     <p>
-        <input type="text" name="name"
-               value="${manufacturer.name}">
-    </p>
-    <p>
-        <input type="text" name="description"
-               value="${manufacturer.description}">
+        <input type="text"
+               name="name"
+               value="${manufacturer.name}"
+               placeholder="Название производителя"
+               required>
     </p>
 
-    <button type="submit">Save</button>
+    <p>
+        <input type="text"
+               name="description"
+               value="${manufacturer.description}"
+               placeholder="Описание"
+               required>
+    </p>
+
+    <button type="submit">Сохранить</button>
 </form>
 
 <form action="/manufacturers" method="get">
-    <button type="submit">Cancel</button>
+    <button type="submit">Отмена</button>
 </form>
 
 </body>

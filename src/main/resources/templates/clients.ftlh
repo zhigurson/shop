@@ -1,23 +1,20 @@
 <!DOCTYPE html>
- <html lang="en">
- <head>
-     <meta charset="UTF-8">
-     <title>Clients</title>
- </head>
- <body>
-<header>
-    <nav>
-        <a href="/"> Главная</a> |
-        <a href="/products"> Товары</a> |
-        <a href="/manufacturers"> Производители</a>
-    </nav>
-    <hr>
-</header>
- <h1>Clients</h1>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Покупатели</title>
+</head>
+<body>
 
-    <#list clients as c>
-         <p>${c.name}-${c.email}</p>
-    </#list>
+<#include "header.ftlh">
 
- </body>
- </html>
+<h1>Список покупателей</h1>
+
+<#list clients as c>
+    <div>
+        <b>${c.name}</b> — ${c.email}
+    </div>
+</#list>
+
+</body>
+</html>

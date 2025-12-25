@@ -1,24 +1,24 @@
 <!DOCTYPE html>
- <html lang="en">
- <head>
-     <meta charset="UTF-8">
-     <title>Create manufacturer</title>
- </head>
- <body>
-<header>
-    <nav>
-        <a href="/"> Главная</a> |
-        <a href="/products"> Товары</a> |
-        <a href="/manufacturers"> Производители</a>
-    </nav>
-    <hr>
-</header>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание категории</title>
+</head>
+<body>
 
- <h1>Create category</h1>
+<#include "header.ftlh">
+
+<h1>Создать категорию</h1>
+
 <form action="/categories/create" method="post">
-        <p> <input type="text" name="name" placeholder="name"></p>
-        <p> <input type="text" name="description" placeholder="description"></p>
-        <button type="submit">Create</button>
- </form>
- </body>
- </html>
+    <p>
+        <input type="text" name="name" placeholder="Название категории" required>
+    </p>
+    <p>
+        <input type="text" name="description" placeholder="Описание">
+    </p>
+    <button type="submit">Создать</button>
+</form>
+
+</body>
+</html>

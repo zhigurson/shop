@@ -2,14 +2,18 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Интернет-магазин электроники</title>
+    <title>Вход в корзину</title>
 </head>
 <body>
 
-<h1>Введите ваш имейл что бы перейти в вашу корзину</h1>
+<#include "header.ftlh">
+
+<h1>Введите email для перехода в корзину</h1>
+
 <form action="/cart" method="post">
-<input type="email" placeholder="email" name="email" required>
-<button type="submit">перейти</button>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Перейти</button>
 </form>
+
 </body>
 </html>

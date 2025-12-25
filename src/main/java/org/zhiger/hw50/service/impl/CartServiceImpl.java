@@ -22,4 +22,9 @@ public class CartServiceImpl implements CartService {
     public Cart save(Cart cart) {
         return cartRepository.save(cart);
     }
+
+    @Override
+    public Cart findById(String id) {
+        return cartRepository.findById(id).orElse(null);
+    }
 }
